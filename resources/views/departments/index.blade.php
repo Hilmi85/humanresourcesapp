@@ -64,7 +64,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <a href="{{ route('departments.edit', $department->id) }}" class="btn btn-primary btn-sm">Edit</a>
+                                    <a href="{{ route('departments.edit', $department->id) }}" class="btn btn-warning btn-sm">Edit</a>
 
                                     <form action="{{ route('departments.destroy', $department->id) }}" method="POST" class="d-inline">
                                         @csrf

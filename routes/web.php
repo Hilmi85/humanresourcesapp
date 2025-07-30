@@ -8,6 +8,7 @@ use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\PresenceController;
+use App\Http\Controllers\PayrollController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -26,6 +27,9 @@ Route::resource('/roles', RoleController::class);
 
 // Handle  Presences
 Route::resource('/presences', PresenceController::class);
+
+// Handle  Payroll
+Route::resource('/payrolls', PayrollController::class);
 
 // Handle task
 Route::resource('/tasks', TaskController::class);

@@ -69,7 +69,7 @@
                                 </td>
 
                                 <td>
-                                    <a href="{{ route('presences.edit', $presence->id) }}" class="btn btn-primary btn-sm">Edit</a>
+                                    <a href="{{ route('presences.edit', $presence->id) }}" class="btn btn-warning btn-sm">Edit</a>
 
                                     <form action="{{ route('presences.destroy', $presence->id) }}" method="POST" class="d-inline">
                                         @csrf
