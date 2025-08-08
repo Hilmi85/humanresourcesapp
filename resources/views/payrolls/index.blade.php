@@ -18,8 +18,8 @@
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="/">Dashboard</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Payroll</li>
-                        <li class="breadcrumb-item" aria-current="page">Index</li>
+                        <li class="breadcrumb-item" aria-current="page">Payroll</li>
+                        <li class="breadcrumb-item active" aria-current="page">Index</li>
                     </ol>
                 </nav>
             </div>
@@ -32,9 +32,14 @@
                 <h5 class="card-title">Data</h5>
             </div> --}}
             <div class="card-body">
+
+
                 <div class="d-flex">
-                    <a href="{{ route('payrolls.create') }}" class="btn btn-primary mb-3 ms-auto">New Payroll</a>
+                    @if(session('role') == 'HR')
+                        <a href="{{ route('payrolls.create') }}" class="btn btn-primary mb-3 ms-auto">New Payroll</a>
+                    @endif
                 </div>
+
 
                 @if(session('success'))
                     <div class="alert alert-success">
@@ -63,16 +68,20 @@
                                 <td>{{ number_format($payroll->deductions) }}</td>
                                 <td>{{ number_format($payroll->net_salary) }}</td>
                                 <td>{{ $payroll->pay_date }}</td>
-                                <td>
-                                    <a href="{{ route('payrolls.show', $payroll->id) }}" class="btn btn-info btn-sm">Salary Slip</a>
-                                    <a href="{{ route('payrolls.edit', $payroll->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                                <td class="text-nowrap">
+                                    <a href="{{ route('payrolls.show', $payroll->id) }}" class="btn btn-info btn-sm me-1">Salary Slip</a>
 
-                                    <form action="{{ route('payrolls.destroy', $payroll->id) }}" method="POST" class="d-inline">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Sure?')">Delete</button>
-                                    </form>
+                                    @if(session('role') == 'HR')
+                                        <a href="{{ route('payrolls.edit', $payroll->id) }}" class="btn btn-warning btn-sm me-1">Edit</a>
+
+                                        <form action="{{ route('payrolls.destroy', $payroll->id) }}" method="POST" class="d-inline">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Sure?')">Delete</button>
+                                        </form>
+                                    @endif
                                 </td>
+
                             </tr>
                         @endforeach
                     </tbody>

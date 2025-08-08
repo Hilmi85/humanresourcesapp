@@ -9,32 +9,43 @@ use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\PresenceController;
 use App\Http\Controllers\PayrollController;
+use App\Http\Controllers\LeaveRequestController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
 });
 
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+Route::middleware(['auth'])->group(function () {
+    // Handle Dashboard
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard')->middleware(['role:HR,Developer,Sales,Data Entry']);
+    Route::get('/dashboard/presence', [DashboardController::class, 'presence']);
 
-// Handle Employee
-Route::resource('/employees', EmployeeController::class);
+    // Handle Employee
+    Route::resource('/employees', EmployeeController::class)->middleware(['role:HR']);
 
-// Handle Department
-Route::resource('/departments', DepartmentController::class);
+    // Handle Department
+    Route::resource('/departments', DepartmentController::class)->middleware(['role:HR']);
 
-// Handle  Role
-Route::resource('/roles', RoleController::class);
+    // Handle  Role
+    Route::resource('/roles', RoleController::class)->middleware(['role:HR']);
 
-// Handle  Presences
-Route::resource('/presences', PresenceController::class);
+    // Handle  Presences
+    Route::resource('/presences', PresenceController::class)->middleware(['role:HR,Developer,Sales,Data Entry']);
 
-// Handle  Payroll
-Route::resource('/payrolls', PayrollController::class);
+    // Handle  Payroll
+    Route::resource('/payrolls', PayrollController::class)->middleware(['role:HR,Developer,Sales,Data Entry']);
 
-// Handle task
-Route::resource('/tasks', TaskController::class);
-Route::get('tasks/done/{id}', [TaskController::class, 'done'])->name('tasks.done');
-Route::get('tasks/pending/{id}', [TaskController::class, 'pending'])->name('tasks.pending');
+    // Handle  LeaveRequest
+    Route::resource('/leave-requests', LeaveRequestController::class)->middleware(['role:HR,Developer,Sales,Data Entry']);
+    Route::get('/leave-requests/confirm/{id}', [LeaveRequestController::class, 'confirm'])->name('leave-requests.confirm')->middleware(['role:HR']);
+    Route::get('/leave-requests/reject/{id}', [LeaveRequestController::class, 'reject'])->name('leave-requests.reject')->middleware(['role:HR']);
+
+    // Handle task
+    Route::resource('/tasks', TaskController::class)->middleware(['role:HR,Developer,Sales,Data Entry']);
+    Route::get('tasks/done/{id}', [TaskController::class, 'done'])->name('tasks.done')->middleware(['role:HR,Developer,Sales,Data Entry']);
+    Route::get('tasks/pending/{id}', [TaskController::class, 'pending'])->name('tasks.pending')->middleware(['role:HR,Developer,Sales,Data Entry']);
+
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

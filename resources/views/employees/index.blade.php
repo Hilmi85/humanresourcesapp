@@ -18,8 +18,8 @@
     <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="/">Dashboard</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Employees</li>
-            <li class="breadcrumb-item" aria-current="page">Index</li>
+            <li class="breadcrumb-item " aria-current="page">Employees</li>
+            <li class="breadcrumb-item active" aria-current="page">Index</li>
         </ol>
     </nav>
 </div>
@@ -46,9 +46,6 @@
             <tr>
                 <th>Fullname</th>
                 <th>Email</th>
-                {{-- <th>Address</th>
-                <th>Birth Date</th>
-                <th>Hire Date</th> --}}
                 <th>Department</th>
                 <th>Role</th>
                 <th>Status</th>
@@ -62,9 +59,6 @@
             <tr>
                 <td>{{ $employee->fullname }}</td>
                 <td>{{ $employee->email }}</td>
-                {{-- <td>{{ $employee->address}}</td>
-                <td>{{ $employee->birth_date}}</td>
-                <td>{{ $employee->hire_date}}</td> --}}
                 <td>{{ $employee->department->name}}</td>
                 <td>{{ $employee->role->title}}</td>
                 <td>
@@ -76,19 +70,19 @@
                 </td>
                 <td>{{ number_format($employee->salary) }}</td>
                 <td>
-                    <a href="{{ route('employees.show', $employee->id) }}" class="btn btn-info btn-sm" target="_blank" rel="noopener noreferrer"> View</a>
-                    <a href="{{ route('employees.edit', $employee->id) }}" class="btn btn-warning btn-sm" target="_blank" rel="noopener noreferrer"> Edit</a>
-                    <form action="{{ route('employees.destroy', $employee->id)}}" method="POST" class="d-inline">
-                        @csrf
-                        @method('DELETE')
-                        <button class="btn btn-danger btn-sm" onClick="return confirm('Sure?')"> Delete</button>
-                    </form>
+                    <div class="d-flex flex-wrap gap-1">
+                        <a href="{{ route('employees.show', $employee->id) }}" class="btn btn-info btn-sm" target="_blank" rel="noopener noreferrer">View</a>
+                        <a href="{{ route('employees.edit', $employee->id) }}" class="btn btn-warning btn-sm" target="_blank" rel="noopener noreferrer">Edit</a>
+                        <form action="{{ route('employees.destroy', $employee->id)}}" method="POST" class="d-inline">
+                            @csrf
+                            @method('DELETE')
+                            <button class="btn btn-danger btn-sm" onClick="return confirm('Sure?')">Delete</button>
+                        </form>
+                    </div>
                 </td>
 
             </tr>
-
             @endforeach
-
         </tbody>
     </table>
 </div>

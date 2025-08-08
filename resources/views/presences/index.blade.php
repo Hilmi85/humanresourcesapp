@@ -18,8 +18,8 @@
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="/">Dashboard</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Presence</li>
-                        <li class="breadcrumb-item" aria-current="page">Index</li>
+                        <li class="breadcrumb-item" aria-current="page">Presence</li>
+                        <li class="breadcrumb-item active" aria-current="page">Index</li>
                     </ol>
                 </nav>
             </div>
@@ -50,7 +50,9 @@
                             <th>Check Out</th>
                             <th>Date</th>
                             <th>Status</th>
-                            <th>Option</th>
+                            @if (session('role') == 'HR')
+                                <th>Option</th>
+                            @endif
                         </tr>
                     </thead>
                     <tbody>
@@ -69,13 +71,15 @@
                                 </td>
 
                                 <td>
-                                    <a href="{{ route('presences.edit', $presence->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                                    @if (session('role') == 'HR')
+                                        <a href="{{ route('presences.edit', $presence->id) }}" class="btn btn-warning btn-sm">Edit</a>
 
-                                    <form action="{{ route('presences.destroy', $presence->id) }}" method="POST" class="d-inline">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Sure?')">Delete</button>
-                                    </form>
+                                        <form action="{{ route('presences.destroy', $presence->id) }}" method="POST" class="d-inline">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Sure?')">Delete</button>
+                                        </form>
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach

@@ -3,14 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\Task;
-use App\Models\Employee;
 use Illuminate\Http\Request;
-
+use App\Models\Employee;
 
 class TaskController extends Controller
 {
     public function index() {
-        $tasks = Task::all();
+        
+        if (session('role') == 'HR') {
+            $tasks = Task::all();
+        } else {
+            $tasks = Task::where('asigned_to', session('employee_id'))->get();
+        }
+
         return view('tasks.index', compact('tasks')); // perbaikan ada di sini
     }
 
