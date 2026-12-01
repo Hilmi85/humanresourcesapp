@@ -18,7 +18,7 @@ Route::get('/', function () {
 Route::middleware(['auth'])->group(function () {
     // Handle Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard')->middleware(['role:HR,Developer,Sales,Admin,Kaprodi,Dosen']);
-    Route::get('/dashboard/presence', [DashboardController::class, 'presence']);
+    Route::get('/dashboard/presence', [DashboardController::class, 'presence'])->name('dashboard.presence');
 
     // Handle Employee
     Route::resource('/employees', EmployeeController::class)->middleware(['role:HR,Admin']);
@@ -37,13 +37,13 @@ Route::middleware(['auth'])->group(function () {
 
     // Handle  LeaveRequest
     Route::resource('/leave-requests', LeaveRequestController::class)->middleware(['role:HR,Developer,Sales,Admin,Kaprodi,Dosen']);
-    Route::get('/leave-requests/confirm/{id}', [LeaveRequestController::class, 'confirm'])->name('leave-requests.confirm')->middleware(['role:HR,Admin']);
-    Route::get('/leave-requests/reject/{id}', [LeaveRequestController::class, 'reject'])->name('leave-requests.reject')->middleware(['role:HR,Admin']);
+    Route::post('/leave-requests/confirm/{id}', [LeaveRequestController::class, 'confirm'])->name('leave-requests.confirm')->middleware(['role:HR,Admin']);
+    Route::post('/leave-requests/reject/{id}', [LeaveRequestController::class, 'reject'])->name('leave-requests.reject')->middleware(['role:HR,Admin']);
 
     // Handle task
     Route::resource('/tasks', TaskController::class)->middleware(['role:HR,Developer,Sales,Admin,Kaprodi,Dosen']);
-    Route::get('tasks/done/{id}', [TaskController::class, 'done'])->name('tasks.done')->middleware(['role:HR,Developer,Sales,Admin,Kaprodi,Dosen']);
-    Route::get('tasks/pending/{id}', [TaskController::class, 'pending'])->name('tasks.pending')->middleware(['role:HR,Developer,Sales,Admin,Kaprodi,Dosen']);
+    Route::post('tasks/done/{id}', [TaskController::class, 'done'])->name('tasks.done')->middleware(['role:HR,Developer,Sales,Admin,Kaprodi,Dosen']);
+    Route::post('tasks/pending/{id}', [TaskController::class, 'pending'])->name('tasks.pending')->middleware(['role:HR,Developer,Sales,Admin,Kaprodi,Dosen']);
 
 });
 

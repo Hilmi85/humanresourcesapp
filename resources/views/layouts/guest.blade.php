@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'HR System') }} | Secure access</title>
+        <title>HR System | Secure access</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
@@ -27,7 +27,7 @@
 
                     <div class="relative flex items-center gap-3">
                         <span class="flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-lg shadow-slate-950/10">
-                            <img src="{{ asset('HR.png') }}" alt="" class="h-12 w-12 object-contain">
+                            <img src="{{ asset('hr-system-mark.svg') }}" alt="" class="h-12 w-12 object-contain">
                         </span>
                         <div>
                             <p class="text-lg font-bold tracking-tight">HR System</p>
@@ -66,7 +66,7 @@
                     <div class="w-full max-w-md">
                         <div class="mb-8 flex items-center gap-3 lg:hidden">
                             <span class="flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
-                                <img src="{{ asset('HR.png') }}" alt="" class="h-10 w-10 object-contain">
+                                <img src="{{ asset('hr-system-mark.svg') }}" alt="" class="h-10 w-10 object-contain">
                             </span>
                             <div>
                                 <p class="font-bold tracking-tight text-slate-900">HR System</p>

@@ -1,165 +1,155 @@
 @extends('layouts.dashboard')
+
 @section('content')
-
-<header class="mb-3">
-    <a href="#" class="burger-btn d-block d-xl-none">
-        <i class="bi bi-justify fs-3"></i>
-    </a>
-</header>
-
-<div class="page-heading">
-    <div class="page-title">
-        <div class="row">
-            <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Presences</h3>
-                <p class="text-subtitle text-muted">Handle Presence Data.</p>
-            </div>
-            <div class="col-12 col-md-6 order-md-2 order-first">
-                <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="/">Dashboard</a></li>
-                        <li class="breadcrumb-item " aria-current="page">Presence</li>
-                        <li class="breadcrumb-item active" aria-current="page">New</li>
-                    </ol>
-                </nav>
+    <div class="page-heading">
+        <div class="page-title">
+            <div class="row">
+                <div class="col-12 col-md-7 order-md-1 order-last">
+                    <h3>Record attendance</h3>
+                    <p class="text-subtitle text-muted">{{ in_array(session('role'), ['HR', 'Admin'], true) ? 'Add an attendance record for a team member.' : 'Confirm your location to check in.' }}</p>
+                </div>
+                <div class="col-12 col-md-5 order-md-2 order-first">
+                    <nav aria-label="breadcrumb" class="breadcrumb-header">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
+                            <li class="breadcrumb-item"><a href="{{ route('presences.index') }}">Attendance</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">New record</li>
+                        </ol>
+                    </nav>
+                </div>
             </div>
         </div>
     </div>
+
     <section class="section">
         <div class="card">
-            <div class="card-header">
-                <h5 class="card-title">
-                    Create
-                </h5>
-            </div>
+            <div class="card-header"><h4 class="card-title">Attendance details</h4></div>
             <div class="card-body">
+                @if (in_array(session('role'), ['HR', 'Admin'], true))
+                    <form action="{{ route('presences.store') }}" method="POST">
+                        @csrf
 
-                @if(session('role') == 'HR')
+                        <div class="mb-3">
+                            <label for="employee_id" class="form-label">Employee</label>
+                            <select name="employee_id" class="form-select @error('employee_id') is-invalid @enderror" id="employee_id" required>
+                                <option value="">Select an employee</option>
+                                @foreach ($employees as $employee)
+                                    <option value="{{ $employee->id }}" @selected(old('employee_id') == $employee->id)>{{ $employee->fullname }}</option>
+                                @endforeach
+                            </select>
+                            @error('employee_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
 
-                <form action="{{ route('presences.store') }}" method="POST">
-                    @csrf
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6 mb-3">
+                                <label for="check_in" class="form-label">Check-in date and time</label>
+                                <input id="check_in" type="datetime-local" class="form-control @error('check_in') is-invalid @enderror" name="check_in" value="{{ old('check_in', now()->format('Y-m-d\TH:i')) }}" required>
+                                @error('check_in')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <label for="check_out" class="form-label">Check-out date and time</label>
+                                <input id="check_out" type="datetime-local" class="form-control @error('check_out') is-invalid @enderror" name="check_out" value="{{ old('check_out') }}" required>
+                                @error('check_out')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+                        </div>
 
-                    <div class="mb-3">
-                        <label for="" class="form-label">Employee</label>
-                        <select name="employee_id" class="form-control @error('employee_id') is-invalid @enderror" id="employee_id">
-                            @foreach($employees as $employee)
-                                <option value="{{ $employee->id }}">{{ $employee->fullname }}</option>
-                            @endforeach
-                        </select>
-                        @error('employee_id')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6 mb-3">
+                                <label for="date" class="form-label">Attendance date</label>
+                                <input id="date" type="date" class="form-control @error('date') is-invalid @enderror" name="date" value="{{ old('date', now()->toDateString()) }}" required>
+                                @error('date')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <label for="status" class="form-label">Status</label>
+                                <select name="status" class="form-select @error('status') is-invalid @enderror" id="status" required>
+                                    <option value="present" @selected(old('status', 'present') === 'present')>Present</option>
+                                    <option value="absent" @selected(old('status') === 'absent')>Absent</option>
+                                    <option value="leave" @selected(old('status') === 'leave')>Leave</option>
+                                </select>
+                                @error('status')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+                        </div>
 
-                    <div class="mb-3">
-                        <label for="" class="form-label">Check In</label>
-                        <input type="text" class="form-control datetime @error('check_in') is-invalid @enderror" name="check_in" value="{{ old('check_in') }}" required>
-                        @error('check_in')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="" class="form-label">Check Out</label>
-                        <input type="text" class="form-control datetime @error('check_out') is-invalid @enderror" name="check_out" value="{{ old('check_out') }}" required>
-                        @error('check_out')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="date" class="form-label">Date</label>
-                        <input type="date" class="form-control @error('date') is-invalid @enderror" name="date" value="{{ old('date') }}" required>
-                        @error('date')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="" class="form-label">Status</label>
-                        <select name="status" class="form-control @error('status') is-invalid @enderror" id="status">
-                            <option value="present">Present</option>
-                            <option value="absent">Absent</option>
-                            <option value="leave">Leave</option>
-                        </select>
-                        @error('status')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    <button type="submit" class="btn btn-primary">Submit</button>
-                    <a href="{{ route('presences.index') }}" class="btn btn-secondary">Back to List</a>
-                </form>
-
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-check2" aria-hidden="true"></i>Save record</button>
+                        <a href="{{ route('presences.index') }}" class="btn btn-secondary">Cancel</a>
+                    </form>
                 @else
-                <form action="{{ route('presences.store') }}" method="POST">
-                    @csrf
+                    <form action="{{ route('presences.store') }}" method="POST" id="attendance-checkin-form">
+                        @csrf
+                        <p class="mb-3 text-muted">Allow location access to verify that you are near the office before checking in.</p>
+                        <input type="hidden" name="latitude" id="latitude">
+                        <input type="hidden" name="longitude" id="longitude">
 
-                    <div class="mb-3"><b>Note </b> : Mohon izinkan akses lokasi, agar presensi diterima</div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                            <button type="button" class="btn btn-secondary" id="locate-me"><i class="bi bi-geo-alt" aria-hidden="true"></i>Check my location</button>
+                            <span class="small text-muted">Your location is used only for this check-in.</span>
+                        </div>
+                        <div id="location-feedback" class="alert alert-info" role="status" aria-live="polite">Select “Check my location” and allow your browser to access your location.</div>
+                        <iframe id="attendance-map" class="attendance-map mb-3" title="Your current location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe>
 
-                    <div class="mb-3">
-                        <label for="" class="form-label"> Latitude</label>
-                        <input type="text" class="form-control" name="latitude" id="latitude" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="" class="form-label"> Longitude</label>
-                        <input type="text" class="form-control" name="longitude" id="longitude" required>
-                    </div>
-                    <div class="mb-3">
-                        <iframe src="" width="850" height="300" frameborder="0" scrolling="no"></iframe>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary" id="btn-present">Present</button>
-                </form>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="submit" class="btn btn-primary" id="btn-present" disabled><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>Check in</button>
+                            <a href="{{ route('presences.index') }}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
                 @endif
             </div>
         </div>
     </section>
-</div>
-<script>
-    document.addEventListener('DOMContentLoaded', (event) => {
-    const iframe = document.querySelector('iframe');
 
-    const officeLat = -7.569232;
-    const officeLon = 112.227961;
-    const treshold = 0.01;
+    @if (! in_array(session('role'), ['HR', 'Admin'], true))
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const locateButton = document.getElementById('locate-me');
+                const feedback = document.getElementById('location-feedback');
+                const map = document.getElementById('attendance-map');
+                const checkInButton = document.getElementById('btn-present');
+                const latitudeInput = document.getElementById('latitude');
+                const longitudeInput = document.getElementById('longitude');
+                const officeLatitude = -7.569232;
+                const officeLongitude = 112.227961;
+                const allowedDistance = 0.01;
 
-    if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(function(position) {
-            const lat = position.coords.latitude;
-            const lon = position.coords.longitude;
+                if (!locateButton) return;
 
-            // Set map iframe ke lokasi user
-            if (iframe) {
-                iframe.src = `https://maps.google.com/maps?q=${lat},${lon}&z=15&output=embed`;
-            }
+                locateButton.addEventListener('click', () => {
+                    checkInButton.disabled = true;
+                    feedback.className = 'alert alert-info';
+                    feedback.textContent = 'Checking your location…';
 
-            // Set nilai latitude dan longitude ke input form (jika ada)
-            const latInput = document.getElementById('latitude');
-            const lonInput = document.getElementById('longitude');
+                    if (!navigator.geolocation) {
+                        feedback.className = 'alert alert-danger';
+                        feedback.textContent = 'This browser does not support location access.';
+                        return;
+                    }
 
-            if (latInput) latInput.value = lat;
-            if (lonInput) lonInput.value = lon;
+                    navigator.geolocation.getCurrentPosition(({ coords }) => {
+                        const latitude = coords.latitude;
+                        const longitude = coords.longitude;
+                        const distance = Math.hypot(latitude - officeLatitude, longitude - officeLongitude);
 
-            // Hitung jarak sederhana (bukan haversine) dari kantor
-            const distance = Math.sqrt(Math.pow(lat - officeLat, 2) + Math.pow(lon - officeLon, 2));
+                        latitudeInput.value = latitude;
+                        longitudeInput.value = longitude;
+                        map.src = `https://maps.google.com/maps?q=${latitude},${longitude}&z=15&output=embed`;
+                        map.hidden = false;
+                        locateButton.innerHTML = '<i class="bi bi-arrow-clockwise" aria-hidden="true"></i>Check location again';
 
-            if (distance <= treshold) {
-                alert('Kamu berada di jangkauan wilayah untuk presensi, selamat bekerja!');
-                const btnPresent = document.getElementById('btn-present');
-                if (btnPresent) btnPresent.removeAttribute('disabled');
-            } else {
-                alert('Kamu berada di luar jangkauan wilayah untuk presensi, silakan kembali ke kantor!');
-            }
-
-        }, function(error) {
-            console.error('Error getting location:', error);
-            alert('Tidak dapat mendapatkan lokasi. Pastikan kamu mengizinkan akses lokasi pada browser.');
-        });
-    } else {
-        alert('Browser kamu tidak mendukung geolocation.');
-    }
-});
-
-</script>
+                        if (distance <= allowedDistance) {
+                            feedback.className = 'alert alert-success';
+                            feedback.textContent = 'Location verified. You can now check in.';
+                            checkInButton.disabled = false;
+                        } else {
+                            feedback.className = 'alert alert-warning';
+                            feedback.textContent = 'You appear to be outside the office check-in area.';
+                        }
+                    }, (error) => {
+                        feedback.className = 'alert alert-danger';
+                        feedback.textContent = error.code === error.PERMISSION_DENIED
+                            ? 'Location access was denied. Enable it in your browser settings, then try again.'
+                            : 'We could not get your location. Check your connection and try again.';
+                    }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
+                });
+            });
+        </script>
+    @endif
 @endsection

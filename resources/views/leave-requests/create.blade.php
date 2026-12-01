@@ -1,24 +1,18 @@
 @extends('layouts.dashboard')
 @section('content')
 
-<header class="mb-3">
-    <a href="#" class="burger-btn d-block d-xl-none">
-        <i class="bi bi-justify fs-3"></i>
-    </a>
-</header>
-
 <div class="page-heading">
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
                 <h3>Leave Requests</h3>
-                <p class="text-subtitle text-muted">Handle Leave Requests Data.</p>
+                <p class="text-subtitle text-muted">Review and update the requested leave dates.</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="/">Dashboard</a></li>
-                        <li class="breadcrumb-item" aria-current="page">Payroll</li>
+                        <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
+                        <li class="breadcrumb-item" aria-current="page">Leave requests</li>
                         <li class="breadcrumb-item active" aria-current="page">New</li>
                     </ol>
                 </nav>
@@ -29,17 +23,17 @@
         <div class="card">
             <div class="card-header">
                 <h5 class="card-title">
-                    Create
+                    New leave request
                 </h5>
             </div>
             <div class="card-body">
                 <form action="{{ route('leave-requests.store') }}" method="POST">
                     @csrf
 
-                    @if (session('role') == 'HR')
+                    @if (in_array(session('role'), ['HR', 'Admin'], true))
                         <div class="mb-3">
-                            <label for="" class="form-label">Employee</label>
-                            <select name="employee_id" class="form-control @error('employee_id') is-invalid @enderror" id="employee_id">
+                            <label for="employee_id" class="form-label">Employee</label>
+                            <select name="employee_id" class="form-select @error('employee_id') is-invalid @enderror" id="employee_id" required>
                                 @foreach($employees as $employee)
                                     <option value="{{ $employee->id }}">{{ $employee->fullname }}</option>
                                 @endforeach
@@ -51,11 +45,11 @@
                     @endif
 
                     <div class="mb-3">
-                        <label for="" class="form-label">Leave Type</label>
-                        <select name="leave_type" class="form-control @error('leave_type') is-invalid @enderror" id="leave_type">
-                            <option value="Sick Leave">Sick Leave</option>
-                            <option value="Vacation">Vacation Leave</option>
-                            <option value="Birth Leave">Birth Leave</option>
+                        <label for="leave_type" class="form-label">Leave type</label>
+                        <select name="leave_type" class="form-select @error('leave_type') is-invalid @enderror" id="leave_type" required>
+                            <option value="Sick Leave" @selected(old('leave_type') === 'Sick Leave')>Sick leave</option>
+                            <option value="Vacation" @selected(old('leave_type') === 'Vacation')>Vacation</option>
+                            <option value="Birth Leave" @selected(old('leave_type') === 'Birth Leave')>Birth leave</option>
                         </select>
                         @error('leave_type')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -64,22 +58,22 @@
 
 
                     <div class="mb-3">
-                        <label for="" class="form-label">Start Date</label>
-                        <input type="text" class="form-control date @error('start_date') is-invalid @enderror" name="start_date" value="{{ old('start_date') }}" required>
+                        <label for="start_date" class="form-label">Start date</label>
+                        <input id="start_date" type="date" class="form-control @error('start_date') is-invalid @enderror" name="start_date" value="{{ old('start_date') }}" required>
                         @error('start_date')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
                     <div class="mb-3">
-                        <label for="" class="form-label">End Date</label>
-                        <input type="text" class="form-control date @error('end_date') is-invalid @enderror" name="end_date" value="{{ old('end_date') }}" required>
+                        <label for="end_date" class="form-label">End date</label>
+                        <input id="end_date" type="date" class="form-control @error('end_date') is-invalid @enderror" name="end_date" value="{{ old('end_date') }}" required>
                         @error('end_date')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
 
-                    <button type="submit" class="btn btn-primary">Submit</button>
-                    <a href="{{ route('leave-requests.index') }}" class="btn btn-secondary">Back to List</a>
+                    <button type="submit" class="btn btn-primary">Submit request</button>
+                    <a href="{{ route('leave-requests.index') }}" class="btn btn-secondary">Cancel</a>
                 </form>
             </div>
         </div>
