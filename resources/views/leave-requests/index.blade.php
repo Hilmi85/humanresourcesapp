@@ -50,7 +50,8 @@
                             <th>Start Date</th>
                             <th>End Date</th>
                             <th>Status</th>
-                            @if (session('role') == 'HR')
+                            {{-- @if (session('role') == 'HR') --}}
+                            @if(in_array(session('role'), ['HR', 'Admin']))
                             <th>Option</th>
                             @endif
                         </tr>
@@ -73,7 +74,8 @@
                                 </td>
                                 <td class="text-nowrap">
 
-                                    @if (session('role') == 'HR')
+                                    {{-- @if (session('role') == 'HR') --}}
+                                    @if(in_array(session('role'), ['HR', 'Admin']))
 
                                         @php
                                             $status = strtolower($leaveRequest->status);

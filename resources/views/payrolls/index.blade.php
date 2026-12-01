@@ -35,7 +35,8 @@
 
 
                 <div class="d-flex">
-                    @if(session('role') == 'HR')
+                    {{-- @if(session('role') == 'HR') --}}
+                    @if(in_array(session('role'), ['HR', 'Admin']))
                         <a href="{{ route('payrolls.create') }}" class="btn btn-primary mb-3 ms-auto">New Payroll</a>
                     @endif
                 </div>
@@ -71,7 +72,8 @@
                                 <td class="text-nowrap">
                                     <a href="{{ route('payrolls.show', $payroll->id) }}" class="btn btn-info btn-sm me-1">Salary Slip</a>
 
-                                    @if(session('role') == 'HR')
+                                    {{-- @if(session('role') == 'HR') --}}
+                                    @if(in_array(session('role'), ['HR', 'Admin']))
                                         <a href="{{ route('payrolls.edit', $payroll->id) }}" class="btn btn-warning btn-sm me-1">Edit</a>
 
                                         <form action="{{ route('payrolls.destroy', $payroll->id) }}" method="POST" class="d-inline">

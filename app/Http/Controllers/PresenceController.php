@@ -10,7 +10,8 @@ use Carbon\Carbon;
 class PresenceController extends Controller
 {
     public function index() {
-        if (session('role') == 'HR') {
+        // if (session('role') == 'HR')
+        if(in_array(session('role'), ['HR', 'Admin'])){
             $presences = Presence::all();
         } else {
             $presences = Presence::where('employee_id', session('employee_id'))->get();
@@ -27,7 +28,8 @@ class PresenceController extends Controller
 
     public function store(Request $request) {
 
-        if (session('role') == 'HR') {
+        // if (session('role') == 'HR') {
+        if(in_array(session('role'), ['HR', 'Admin'])){
             $request->validate([
                 'employee_id' => 'required',
                 'check_in' => 'required',

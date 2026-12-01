@@ -9,7 +9,8 @@ use App\Models\Employee;
 class PayrollController extends Controller
 {
     public function index() {
-        if (session('role') == 'HR') {
+        // if (session('role') == 'HR') {
+        if(in_array(session('role'), ['HR', 'Admin'])){
             $payrolls = Payroll::all();
         } else {
             $payrolls = Payroll::where('employee_id', session('employee_id'))->get();

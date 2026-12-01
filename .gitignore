@@ -21,3 +21,6 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+
+# Catatan lokal pribadi (tidak dikirim ke Git)
+/CATATAN-PRIBADI.md

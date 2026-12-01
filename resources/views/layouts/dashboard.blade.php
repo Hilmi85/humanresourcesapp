@@ -67,7 +67,8 @@
                     <ul class="menu">
                         <li class="sidebar-title">Menu</li>
 
-                        @if(session('role') === 'HR')
+                        {{-- @if(session('role') === 'HR', 'Admin') --}}
+                        @if(in_array(session('role'), haystack: ['HR','Admin']))
 
                             <li class="sidebar-item {{ request()->is('dashboard') ? 'active' : '' }} ">
                                 <a href="{{ url('/dashboard') }}" class='sidebar-link'>
@@ -120,7 +121,7 @@
 
                             @endif
 
-                            @if(in_array(session('role'), ['Developer', 'Sales', 'Data Entry']))
+                            @if(in_array(session('role'), haystack: ['Developer', 'Sales', 'Kaprodi', 'Dosen']))
 
                             <li class="sidebar-item {{ request()->is('dashboard') ? 'active' : '' }} ">
                                 <a href="{{ url('/dashboard') }}" class='sidebar-link'>
@@ -255,7 +256,7 @@
                 myBar.update();
         });
     }
-    
+
     updateData();
 </script>
 

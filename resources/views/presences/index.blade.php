@@ -71,7 +71,8 @@
                                 </td>
 
                                 <td>
-                                    @if (session('role') == 'HR')
+                                    {{-- @if (session('role') == 'HR') --}}
+                                    @if(in_array(session('role'), ['HR', 'Admin']))
                                         <a href="{{ route('presences.edit', $presence->id) }}" class="btn btn-warning btn-sm">Edit</a>
 
                                         <form action="{{ route('presences.destroy', $presence->id) }}" method="POST" class="d-inline">

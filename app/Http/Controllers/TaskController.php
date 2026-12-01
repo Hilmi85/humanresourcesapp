@@ -9,8 +9,9 @@ use App\Models\Employee;
 class TaskController extends Controller
 {
     public function index() {
-        
-        if (session('role') == 'HR') {
+
+        // if (session('role') == 'HR')
+        if(in_array(session('role'), ['HR', 'Admin'])){
             $tasks = Task::all();
         } else {
             $tasks = Task::where('asigned_to', session('employee_id'))->get();

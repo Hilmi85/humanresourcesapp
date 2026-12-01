@@ -33,7 +33,8 @@
             </div> --}}
             <div class="card-body">
                 <div class="d-flex">
-                    @if(session('role') == 'HR')
+                    {{-- @if(session('role') == 'HR') --}}
+                    @if(in_array(session('role'), ['HR', 'Admin']))
                         <a href="{{ route('tasks.create') }}" class="btn btn-primary mb-3 ms-auto">New Task</a>
                     @endif
                 </div>
@@ -81,7 +82,8 @@
                                             <a href="{{ route('tasks.pending', $task->id) }}" class="btn btn-warning btn-sm">Mark as Pending</a>
                                         @endif
 
-                                        @if(session('role') == 'HR')
+                                        {{-- @if(session('role') == 'HR', 'Admin') --}}
+                                        @if(in_array(session('role'), ['HR', 'Admin']))
                                             <a href="{{ route('tasks.edit', $task->id) }}" class="btn btn-primary btn-sm">Edit</a>
                                             <div>
                                                 <form action="{{ route('tasks.destroy', $task->id) }}" method="POST" class="m-0 p-0" onsubmit="return confirm('Sure?')">
